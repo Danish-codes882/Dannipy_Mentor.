@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="lesson-detail-container">
+    <div class="lesson-header">
+        <a href="{{ url_for('lessons') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Lessons
+        </a>
+        <div class="lesson-meta">
+            <span class="lesson-id">Module {{ lesson.lesson_id }}</span>
+            <h1>{{ lesson.title }}</h1>
+            <p class="lesson-description">{{ lesson.description }}</p>
+        </div>
+        {% if is_completed %}
+        <div class="completion-badge">
+            <i class="fas fa-check-circle"></i> Completed
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="lesson-content-grid">
+        <div class="content-main">
+            <section class="content-section glass-card">
+                <h2><i class="fas fa-lightbulb"></i> Concept</h2>
+                <div class="content-body">
+                    <p class="lead">{{ lesson.content.introduction }}</p>
+                    <p>{{ lesson.content.explanation }}</p>
+                    {% if lesson.content.syntax %}
+                    <div class="syntax-box">
+                        <strong>Syntax:</strong> <code>{{ lesson.content.syntax }}</code>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="content-section glass-card">
+                <h2><i class="fas fa-apple-alt"></i> Real World Analogy</h2>
+                <div class="analogy-box">
+                    <i class="fas fa-quote-left"></i>
+                    <p>{{ lesson.analogy }}</p>
+                </div>
+            </section>
+
+            <section class="content-section glass-card">
+                <h2><i class="fas fa-code"></i> Code Example</h2>
+                <div class="code-block">
+                    <pre><code class="language-python">{{ lesson.code_example }}</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="content-section glass-card">
+                <h2><i class="fas fa-tasks"></i> Practice Task</h2>
+                <div class="task-box">
+                    <p>{{ lesson.practice_task }}</p>
+                    <a href="{{ url_for('practice') }}" class="btn-secondary">
+                        Try in Practice Mode <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section class="content-section glass-card">
+                <h2><i class="fas fa-sticky-note"></i> Key Notes</h2>
+                <ul class="notes-list">
+                    {% for note in lesson.key_notes %}
+                    <li><i class="fas fa-chevron-right"></i> {{ note }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            {% if not is_completed %}
+            <button class="btn-primary btn-large complete-btn" onclick="completeLesson({{ lesson.lesson_id }})">
+                <i class="fas fa-check"></i> Mark as Complete
+            </button>
+            {% endif %}
+        </div>
+
+        <aside class="lesson-sidebar">
+            <div class="sidebar-card glass-card">
+                <h3>Progress</h3>
+                <div class="progress-ring">
+                    <svg viewBox="0 0 36 36">
+                        <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="ring-progress" stroke-dasharray="{{ (lesson.lesson_id / 12) * 100 }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="ring-text">{{ lesson.lesson_id }}/12</div>
+                </div>
+                <p>Lessons completed</p>
+            </div>
+
+            <div class="sidebar-card glass-card">
+                <h3>Navigation</h3>
+                <div class="lesson-nav">
+                    {% if lesson.lesson_id > 1 %}
+                    <a href="{{ url_for('lesson_detail', lesson_id=lesson.lesson_id-1) }}" class="nav-btn prev">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </a>
+                    {% endif %}
+                    {% if lesson.lesson_id < 12 %}
+                    <a href="{{ url_for('lesson_detail', lesson_id=lesson.lesson_id+1) }}" class="nav-btn next">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+async function completeLesson(lessonId) {
+    const response = await fetch(`/complete-lesson/${lessonId}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'}
+    });
+    const data = await response.json();
+    if (data.success) {
+        window.location.reload();
+    }
+}
+
+function copyCode(btn) {
+    const code = btn.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(code);
+    btn.innerHTML = '<i class="fas fa-check"></i>';
+    setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i>', 2000);
+}
+</script>
+{% endblock %}

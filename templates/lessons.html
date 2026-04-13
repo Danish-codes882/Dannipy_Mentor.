@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="lessons-container">
+    <div class="page-header">
+        <h1><i class="fas fa-graduation-cap"></i> Learning Modules</h1>
+        <p>Master Python step by step through our comprehensive curriculum</p>
+    </div>
+
+    <div class="lessons-track">
+        {% for lesson in lessons %}
+        <div class="lesson-node {% if lesson.lesson_id in completed %}completed{% endif %}" 
+             style="--delay: {{ loop.index * 0.1 }}s">
+            <div class="node-connector {% if loop.last %}last{% endif %}"></div>
+            
+            <div class="lesson-card" onclick="window.location.href='{{ url_for('lesson_detail', lesson_id=lesson.lesson_id) }}'">
+                <div class="card-header">
+                    <span class="lesson-number">0{{ lesson.lesson_id }}</span>
+                    {% if lesson.lesson_id in completed %}
+                    <i class="fas fa-check-circle status-icon"></i>
+                    {% else %}
+                    <i class="fas fa-circle status-icon pending"></i>
+                    {% endif %}
+                </div>
+                
+                <h3>{{ lesson.title }}</h3>
+                <p>{{ lesson.description }}</p>
+                
+                <div class="card-footer">
+                    <span class="topic-tag">
+                        <i class="fas fa-tag"></i> Core Concept
+                    </span>
+                    <span class="duration">15 min</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ full_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% if session.get('user_id') %}
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 C30 10, 20 30, 20 40 C20 50, 30 50, 35 50 L65 50 C70 50, 80 50, 80 40 C80 30, 70 10, 50 10 Z" fill="none" stroke="#00ADB5" stroke-width="3"/>
+                    <path d="M35 50 L35 70 C35 85, 45 90, 50 90 C55 90, 65 85, 65 70 L65 50" fill="none" stroke="#00ADB5" stroke-width="3"/>
+                    <circle cx="35" cy="35" r="3" fill="#00ADB5"/>
+                    <circle cx="65" cy="35" r="3" fill="#00ADB5"/>
+                    <path d="M45 75 Q50 80 55 75" stroke="#00ADB5" stroke-width="2" fill="none"/>
+                </svg>
+                <span class="logo-text">DPM</span>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="{{ url_for('lessons') }}" class="nav-link {% if request.endpoint in ['lessons', 'lesson_detail'] %}active{% endif %}">
+                <i class="fas fa-book"></i> Learn
+            </a>
+            <a href="{{ url_for('practice') }}" class="nav-link {% if request.endpoint == 'practice' %}active{% endif %}">
+                <i class="fas fa-code"></i> Practice
+            </a>
+            <a href="{{ url_for('game') }}" class="nav-link {% if request.endpoint in ['game', 'game_level'] %}active{% endif %}">
+                <i class="fas fa-gamepad"></i> Game
+            </a>
+        </div>
+        
+        <div class="nav-user">
+            <span class="username">{{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+        
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="{{ url_for('lessons') }}"><i class="fas fa-book"></i> Learn</a>
+        <a href="{{ url_for('practice') }}"><i class="fas fa-code"></i> Practice</a>
+        <a href="{{ url_for('game') }}"><i class="fas fa-gamepad"></i> Game</a>
+        <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+    {% endif %}
+
+    <main class="{% if not session.get('user_id') %}full-page{% endif %}">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

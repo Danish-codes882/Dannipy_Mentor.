@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="game-level-container">
+    <div class="level-nav">
+        <a href="{{ url_for('game') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Levels
+        </a>
+        <div class="level-indicator">
+            <span>Level {{ level_id }} of 12</span>
+            <div class="progress-dots">
+                {% for i in range(12) %}
+                <span class="dot {% if i < level_id %}completed{% endif %}"></span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-layout">
+        <div class="challenge-sidebar glass-card">
+            <h2><i class="fas fa-trophy"></i> {{ level.title }}</h2>
+            <div class="challenge-description">
+                <p>{{ level.description }}</p>
+            </div>
+            
+            <div class="task-box">
+                <h3><i class="fas fa-tasks"></i> Your Task</h3>
+                <p>{{ level.task }}</p>
+            </div>
+
+            <div class="hint-box">
+                <h3><i class="fas fa-lightbulb"></i> Hint</h3>
+                <p class="hint-text blurred" id="hintText">{{ level.hint }}</p>
+                <button class="btn-link" onclick="revealHint()">Reveal Hint</button>
+            </div>
+
+            <div class="reward-box">
+                <i class="fas fa-gift"></i>
+                <span>Reward: <strong>{{ level.xp_reward }} XP</strong></span>
+            </div>
+        </div>
+
+        <div class="challenge-editor glass-card">
+            <div class="editor-header">
+                <span><i class="fas fa-code"></i> Solution</span>
+                <span class="language-badge">Python 3</span>
+            </div>
+            <textarea id="solutionCode" class="code-editor-game" placeholder="Write your solution here..."># Level {{ level_id }}: {{ level.title }}
+# Write your solution below
+
+
+</textarea>
+            
+            <div class="editor-actions">
+                <button class="btn-secondary" onclick="runTest()">
+                    <i class="fas fa-play"></i> Run Test
+                </button>
+                <button class="btn-primary" onclick="submitSolution()">
+                    <i class="fas fa-check"></i> Submit Solution
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-panel glass-card" id="resultsPanel" style="display: none;">
+        <h3><i class="fas fa-chart-bar"></i> Test Results</h3>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="success-modal" id="successModal" style="display: none;">
+        <div class="modal-content glass-card">
+            <div class="success-animation">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2>Level Complete!</h2>
+            <p>You earned <span class="xp-highlight">{{ level.xp_reward }} XP</span></p>
+            <div class="modal-actions">
+                {% if level_id < 12 %}
+                <a href="{{ url_for('game_level', level_id=level_id+1) }}" class="btn-primary">
+                    Next Level <i class="fas fa-arrow-right"></i>
+                </a>
+                {% else %}
+                <a href="{{ url_for('dashboard') }}" class="btn-primary">
+                    Back to Dashboard <i class="fas fa-home"></i>
+                </a>
+                {% endif %}
+                <a href="{{ url_for('game') }}" class="btn-secondary">Level Select</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let levelId = {{ level_id }};
+
+function revealHint() {
+    document.getElementById('hintText').classList.remove('blurred');
+}
+
+async function runTest() {
+    const code = document.getElementById('solutionCode').value;
+    const resultsPanel = document.getElementById('resultsPanel');
+    const resultsDiv = document.getElementById('testResults');
+    
+    resultsPanel.style.display = 'block';
+    resultsDiv.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Running tests...</div>';
+    
+    const response = await fetch('/check-solution', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({level_id: levelId, code: code})
+    });
+    
+    const data = await response.json();
+    displayResults(data);
+}
+
+async function submitSolution() {
+    await runTest();
+    const results = document.querySelectorAll('.test-passed');
+    if (results.length > 0 && document.querySelectorAll('.test-failed').length === 0) {
+        document.getElementById('successModal').style.display = 'flex';
+    }
+}
+
+function displayResults(data) {
+    const resultsDiv = document.getElementById('testResults');
+    let html = '';
+    
+    if (data.error) {
+        html = `<div class="test-error"><i class="fas fa-exclamation-circle"></i> ${data.error}</div>`;
+    } else {
+        html += `<div class="test-summary ${data.all_passed ? 'all-passed' : ''}">
+            <span><i class="fas fa-check-circle"></i> ${data.passed}/${data.total} Tests Passed</span>
+        </div>`;
+        
+        data.results.forEach((result, idx) => {
+            html += `
+                <div class="test-case ${result.passed ? 'test-passed' : 'test-failed'}">
+                    <div class="test-header">
+                        <i class="fas ${result.passed ? 'fa-check' : 'fa-times'}"></i>
+                        <span>Test Case ${idx + 1}</span>
+                    </div>
+                    <div class="test-details">
+                        <div>Expected: <code>${result.expected}</code></div>
+                        <div>Got: <code>${result.actual}</code></div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        if (data.all_passed) {
+            html += `<div class="victory-message">All tests passed! Click Submit to claim XP.</div>`;
+        }
+    }
+    
+    resultsDiv.innerHTML = html;
+}
+
+// Tab support
+document.getElementById('solutionCode').addEventListener('keydown', function(e) {
+    if (e.key == 'Tab') {
+        e.preventDefault();
+        var start = this.selectionStart;
+        this.value = this.value.substring(0, start) + "    " + this.value.substring(this.selectionEnd);
+        this.selectionStart = this.selectionEnd = start + 4;
+    }
+});
+</script>
+{% endblock %}

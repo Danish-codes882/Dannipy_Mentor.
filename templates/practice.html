@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="practice-container">
+    <div class="page-header">
+        <h1><i class="fas fa-code"></i> Practice Playground</h1>
+        <p>Write, run, and experiment with Python code in real-time</p>
+    </div>
+
+    <div class="editor-layout">
+        <div class="editor-panel glass-card">
+            <div class="panel-header">
+                <span class="panel-title"><i class="fas fa-keyboard"></i> Code Editor</span>
+                <div class="editor-actions">
+                    <button class="btn-icon" onclick="clearCode()" title="Clear">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="btn-icon" onclick="resetCode()" title="Reset">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="editor-wrapper">
+                <textarea id="codeEditor" class="code-input" spellcheck="false"># Welcome to DPM Practice Mode!
+# Write your Python code here and click Run
+
+print("Hello, Python!")
+
+# Try creating a variable
+name = "Coder"
+print(f"Welcome, {name}!")</textarea>
+            </div>
+            <div class="editor-toolbar">
+                <button class="btn-primary run-btn" onclick="runCode()">
+                    <i class="fas fa-play"></i> Run Code
+                </button>
+            </div>
+        </div>
+
+        <div class="output-panel glass-card">
+            <div class="panel-header">
+                <span class="panel-title"><i class="fas fa-terminal"></i> Output</span>
+                <span class="status-indicator" id="statusIndicator">Ready</span>
+            </div>
+            <div class="output-content" id="outputContent">
+                <div class="placeholder-text">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Click "Run Code" to see output here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hints-panel glass-card" id="hintsPanel" style="display: none;">
+        <div class="hint-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Error Analysis</span>
+        </div>
+        <p id="hintText"></p>
+    </div>
+</div>
+
+<script>
+const defaultCode = document.getElementById('codeEditor').value;
+
+async function runCode() {
+    const code = document.getElementById('codeEditor').value;
+    const outputDiv = document.getElementById('outputContent');
+    const statusIndicator = document.getElementById('statusIndicator');
+    const hintsPanel = document.getElementById('hintsPanel');
+    
+    outputDiv.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Running...</div>';
+    statusIndicator.textContent = 'Running';
+    statusIndicator.className = 'status-indicator running';
+    hintsPanel.style.display = 'none';
+    
+    try {
+        const response = await fetch('/run-code', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({code: code})
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            outputDiv.innerHTML = `<pre class="output-success">${escapeHtml(data.output) || 'No output'}</pre>`;
+            statusIndicator.textContent = 'Success';
+            statusIndicator.className = 'status-indicator success';
+        } else {
+            outputDiv.innerHTML = `<pre class="output-error">${escapeHtml(data.error)}</pre>`;
+            statusIndicator.textContent = 'Error';
+            statusIndicator.className = 'status-indicator error';
+            
+            if (data.hint) {
+                document.getElementById('hintText').textContent = data.hint;
+                hintsPanel.style.display = 'block';
+            }
+        }
+    } catch (err) {
+        outputDiv.innerHTML = `<pre class="output-error">Network error: ${err.message}</pre>`;
+    }
+}
+
+function clearCode() {
+    document.getElementById('codeEditor').value = '';
+}
+
+function resetCode() {
+    document.getElementById('codeEditor').value = defaultCode;
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Tab support in textarea
+document.getElementById('codeEditor').addEventListener('keydown', function(e) {
+    if (e.key == 'Tab') {
+        e.preventDefault();
+        var start = this.selectionStart;
+        var end = this.selectionEnd;
+        this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 4;
+    }
+});
+</script>
+{% endblock %}

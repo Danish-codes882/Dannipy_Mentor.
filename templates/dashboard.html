@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <div class="welcome-text">
+            <h1>Welcome back, <span class="highlight">{{ session.username }}</span></h1>
+            <p>Continue your Python journey. You've completed {{ completed_lessons }} of {{ total_lessons }} lessons.</p>
+        </div>
+        <div class="xp-badge">
+            <i class="fas fa-star"></i>
+            <span>{{ progress.total_xp }} XP</span>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon progress-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ "%.0f"|format(progress_percent) }}%</h3>
+                <p>Course Progress</p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ progress_percent }}%"></div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon level-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Level {{ progress.current_level }}</h3>
+                <p>Current Game Level</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon streak-icon">
+                <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ progress.streak_days }} Days</h3>
+                <p>Learning Streak</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card continue-learning">
+            <h2><i class="fas fa-play-circle"></i> Continue Learning</h2>
+            {% if completed_lessons < total_lessons %}
+            <div class="next-lesson">
+                <span class="lesson-number">Lesson {{ completed_lessons + 1 }}</span>
+                <h3>{{ lessons[completed_lessons].title }}</h3>
+                <p>{{ lessons[completed_lessons].description }}</p>
+                <a href="{{ url_for('lesson_detail', lesson_id=lessons[completed_lessons].lesson_id) }}" class="btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            {% else %}
+            <div class="completion-message">
+                <i class="fas fa-check-circle"></i>
+                <h3>Course Completed!</h3>
+                <p>You've mastered all lessons. Try the practice mode or game challenges.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-card quick-actions">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+            <div class="action-buttons">
+                <a href="{{ url_for('practice') }}" class="action-btn">
+                    <i class="fas fa-code"></i>
+                    <span>Practice Code</span>
+                </a>
+                <a href="{{ url_for('game') }}" class="action-btn">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Play Game</span>
+                </a>
+                <a href="{{ url_for('lessons') }}" class="action-btn">
+                    <i class="fas fa-book"></i>
+                    <span>All Lessons</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="dashboard-card recent-progress">
+            <h2><i class="fas fa-history"></i> Recent Progress</h2>
+            <ul class="progress-list">
+                {% for lesson in lessons[:5] %}
+                <li class="progress-item {% if lesson.lesson_id in progress.completed_lessons %}completed{% endif %}">
+                    <i class="fas {% if lesson.lesson_id in progress.completed_lessons %}fa-check-circle{% else %}fa-circle{% endif %}"></i>
+                    <span>{{ lesson.title }}</span>
+                    {% if lesson.lesson_id in progress.completed_lessons %}
+                    <span class="badge">Done</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

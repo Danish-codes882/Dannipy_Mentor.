@@ -1,0 +1,230 @@
+{
+    "1": {
+        "lesson_id": 1,
+        "title": "Variables",
+        "description": "Storing data in memory",
+        "content": {
+            "introduction": "Variables are containers for storing data values.",
+            "explanation": "In Python, variables are created when you assign a value to them. Python is dynamically typed, meaning you don't need to declare the type.",
+            "syntax": "variable_name = value"
+        },
+        "code_example": "name = 'Alice'\nage = 25\npi = 3.14159\nis_student = True",
+        "practice_task": "Create variables to store your name, age, and favorite number, then print them.",
+        "analogy": "Think of variables as labeled boxes. You put something in a box and write a label on it so you can find it later.",
+        "key_notes": [
+            "Variable names are case-sensitive",
+            "Must start with letter or underscore",
+            "Cannot use reserved keywords"
+        ],
+        "order": 1
+    },
+    "2": {
+        "lesson_id": 2,
+        "title": "Data Types",
+        "description": "Understanding different types of data",
+        "content": {
+            "introduction": "Python has several built-in data types including strings, integers, floats, and booleans.",
+            "explanation": "Each data type represents different kinds of values and supports different operations.",
+            "types": "str, int, float, bool, list, tuple, dict"
+        },
+        "code_example": "text = 'Hello'\nnumber = 42\ndecimal = 3.14\nflag = True\nprint(type(text))  # <class 'str'>",
+        "practice_task": "Create one variable of each type and print their types using type().",
+        "analogy": "Data types are like different sizes and shapes of containers. You wouldn't put soup on a plate!",
+        "key_notes": [
+            "Use type() to check data types",
+            "Strings are immutable",
+            "Booleans are True/False only"
+        ],
+        "order": 2
+    },
+    "3": {
+        "lesson_id": 3,
+        "title": "Conditions",
+        "description": "Decision making in code",
+        "content": {
+            "introduction": "Conditional statements allow your program to make decisions based on conditions.",
+            "explanation": "Using if, elif, and else statements, you can control the flow of execution.",
+            "logic": "if condition: execute_this"
+        },
+        "code_example": "score = 85\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelse:\n    grade = 'C'\nprint(grade)",
+        "practice_task": "Write a program that checks if a number is positive, negative, or zero.",
+        "analogy": "Conditions are like traffic lights. Red means stop (if), yellow means caution (elif), green means go (else).",
+        "key_notes": [
+            "Indentation matters in Python",
+            "Use == for comparison, not =",
+            "Conditions evaluate to True/False"
+        ],
+        "order": 3
+    },
+    "4": {
+        "lesson_id": 4,
+        "title": "Loops",
+        "description": "Repeating actions efficiently",
+        "content": {
+            "introduction": "Loops allow you to repeat code blocks multiple times.",
+            "explanation": "For loops iterate over sequences. While loops continue while a condition is true.",
+            "types": "for item in sequence: / while condition:"
+        },
+        "code_example": "# For loop\nfor i in range(5):\n    print(i)\n\n# While loop\ncount = 0\nwhile count < 3:\n    print(count)\n    count += 1",
+        "practice_task": "Write a loop that prints all even numbers from 0 to 20.",
+        "analogy": "Loops are like a playlist on repeat, or washing dishes—same action, different items.",
+        "key_notes": [
+            "range() generates number sequences",
+            "Avoid infinite loops",
+            "break exits the loop early"
+        ],
+        "order": 4
+    },
+    "5": {
+        "lesson_id": 5,
+        "title": "Functions",
+        "description": "Reusable blocks of code",
+        "content": {
+            "introduction": "Functions are reusable blocks of code that perform specific tasks.",
+            "explanation": "Define once, call many times. Can accept parameters and return values.",
+            "syntax": "def function_name(parameters):"
+        },
+        "code_example": "def greet(name):\n    return f'Hello, {name}!'\n\nmessage = greet('Python')\nprint(message)  # Hello, Python!",
+        "practice_task": "Create a function that calculates the area of a rectangle given width and height.",
+        "analogy": "Functions are like recipes. Write the recipe once, cook the dish many times with different ingredients.",
+        "key_notes": [
+            "Functions must be defined before calling",
+            "Return exits the function",
+            "Parameters are local to the function"
+        ],
+        "order": 5
+    },
+    "6": {
+        "lesson_id": 6,
+        "title": "Lists",
+        "description": "Ordered, mutable collections",
+        "content": {
+            "introduction": "Lists store multiple items in a single variable, ordered and changeable.",
+            "explanation": "Lists allow duplicates, are indexed starting at 0, and support various methods.",
+            "operations": "append(), remove(), pop(), sort(), slice[:]"
+        },
+        "code_example": "fruits = ['apple', 'banana', 'cherry']\nfruits.append('date')\nprint(fruits[0])  # apple\nprint(fruits[-1])  # date",
+        "practice_task": "Create a list of 5 numbers, find the maximum, minimum, and calculate the average.",
+        "analogy": "Lists are like train cars connected together. Each car has a number (index) and you can add or remove cars.",
+        "key_notes": [
+            "Indexes start at 0",
+            "Negative indexes count from end",
+            "Lists are mutable (changeable)"
+        ],
+        "order": 6
+    },
+    "7": {
+        "lesson_id": 7,
+        "title": "Tuples",
+        "description": "Ordered, immutable collections",
+        "content": {
+            "introduction": "Tuples are ordered, unchangeable collections, written with round parentheses.",
+            "explanation": "Once created, tuples cannot be modified (immutable), making them safer and faster.",
+            "use_case": "Use for data that shouldn't change, like coordinates."
+        },
+        "code_example": "coordinates = (10, 20)\nx, y = coordinates  # Unpacking\nprint(x)  # 10",
+        "practice_task": "Create a tuple with your name and birth year, then unpack it into separate variables.",
+        "analogy": "Tuples are like a sealed package. Once packed, you can't change the contents without opening a new package.",
+        "key_notes": [
+            "Tuples are immutable",
+            "Faster than lists",
+            "Can be used as dictionary keys"
+        ],
+        "order": 7
+    },
+    "8": {
+        "lesson_id": 8,
+        "title": "Sets",
+        "description": "Unordered collections of unique elements",
+        "content": {
+            "introduction": "Sets are unordered collections with no duplicate elements.",
+            "explanation": "Sets support mathematical operations like union, intersection, and difference.",
+            "operations": "add(), remove(), union(|), intersection(&), difference(-)"
+        },
+        "code_example": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a & b)  # {3, 4} - intersection\nprint(a | b)  # {1, 2, 3, 4, 5, 6} - union",
+        "practice_task": "Create two sets of numbers and find their intersection and union.",
+        "analogy": "Sets are like unique guest lists. Even if you try to add the same person twice, they only appear once.",
+        "key_notes": [
+            "No duplicates allowed",
+            "Unordered (no indexing)",
+            "Highly optimized for membership testing"
+        ],
+        "order": 8
+    },
+    "9": {
+        "lesson_id": 9,
+        "title": "Dictionaries",
+        "description": "Key-value pair mappings",
+        "content": {
+            "introduction": "Dictionaries store data in key-value pairs, like a real dictionary (word: definition).",
+            "explanation": "Keys must be unique and immutable. Values can be any type.",
+            "access": "dict[key] or dict.get(key)"
+        },
+        "code_example": "person = {'name': 'John', 'age': 30}\nprint(person['name'])  # John\nperson['city'] = 'New York'  # Add new key",
+        "practice_task": "Create a dictionary representing a book with title, author, and year, then print each value.",
+        "analogy": "Dictionaries are like filing cabinets. The key is the label on the folder, the value is the contents inside.",
+        "key_notes": [
+            "Keys must be unique",
+            "Values can be any type",
+            "Use .get() to avoid KeyError"
+        ],
+        "order": 9
+    },
+    "10": {
+        "lesson_id": 10,
+        "title": "Classes & Objects",
+        "description": "Object-Oriented Programming basics",
+        "content": {
+            "introduction": "Classes are blueprints for creating objects. Objects encapsulate data and behavior.",
+            "explanation": "Define attributes (data) and methods (functions) that operate on that data.",
+            "syntax": "class ClassName: def __init__(self): ..."
+        },
+        "code_example": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    \n    def bark(self):\n        return f'{self.name} says Woof!'\n\nmy_dog = Dog('Buddy')\nprint(my_dog.bark())",
+        "practice_task": "Create a Car class with attributes for make, model, and year. Add a method to display info.",
+        "analogy": "A class is like a cookie cutter. The cookie cutter defines the shape, each cookie is an object.",
+        "key_notes": [
+            "__init__ is the constructor",
+            "self refers to the instance",
+            "Classes encapsulate data and behavior"
+        ],
+        "order": 10
+    },
+    "11": {
+        "lesson_id": 11,
+        "title": "Inheritance",
+        "description": "Extending classes",
+        "content": {
+            "introduction": "Inheritance allows a class to inherit attributes and methods from another class.",
+            "explanation": "The child class (subclass) inherits from parent class (superclass) and can add or override.",
+            "syntax": "class Child(Parent):"
+        },
+        "code_example": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Cat(Animal):\n    def speak(self):\n        return f'{self.name} says Meow'\n\nkitty = Cat('Whiskers')\nprint(kitty.speak())",
+        "practice_task": "Create a base Vehicle class and derived ElectricVehicle class that adds battery capacity.",
+        "analogy": "Inheritance is like genetic inheritance. You get traits from your parents but can develop your own unique traits too.",
+        "key_notes": [
+            "Promotes code reuse",
+            "is-a relationship",
+            "Use super() to call parent methods"
+        ],
+        "order": 11
+    },
+    "12": {
+        "lesson_id": 12,
+        "title": "Abstraction",
+        "description": "Hiding complexity, showing essentials",
+        "content": {
+            "introduction": "Abstraction hides complex implementation details and shows only essential features.",
+            "explanation": "Abstract base classes define interfaces that subclasses must implement.",
+            "concept": "Think of a car dashboard—you see the speedometer, not the engine mechanics."
+        },
+        "code_example": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Rectangle(Shape):\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    def area(self):\n        return self.w * self.h",
+        "practice_task": "Create an abstract Payment class with abstract method process_payment(). Implement CreditCard class.",
+        "analogy": "Abstraction is like using a TV remote. You press power, you don't need to know the electronics inside.",
+        "key_notes": [
+            "ABC module for abstract classes",
+            "@abstractmethod decorator",
+            "Cannot instantiate abstract classes"
+        ],
+        "order": 12
+    }
+}

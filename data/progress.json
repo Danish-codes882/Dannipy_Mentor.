@@ -1,0 +1,25 @@
+{
+    "progress": {
+        "9b3f27af59c1": {
+            "completed_lessons": [],
+            "completed_levels": [
+                1
+            ],
+            "scores": {
+                "1": 100
+            },
+            "last_activity": "2026-04-12T23:19:09.576172"
+        }
+    },
+    "49b3cc84-82f1-4fd1-a491-8ea08117a3b2": {
+        "user_id": "49b3cc84-82f1-4fd1-a491-8ea08117a3b2",
+        "completed_lessons": [],
+        "completed_levels": [
+            1
+        ],
+        "total_xp": 100,
+        "current_level": 2,
+        "streak_days": 0,
+        "last_activity": "2026-04-13T10:33:09.491726"
+    }
+}

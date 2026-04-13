@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="game-container">
+    <div class="page-header">
+        <h1><i class="fas fa-gamepad"></i> Python Challenge</h1>
+        <p>Test your skills through 12 levels of increasing difficulty</p>
+    </div>
+
+    <div class="game-stats-bar">
+        <div class="stat-item">
+            <i class="fas fa-star"></i>
+            <span>Total XP: <strong>{{ total_xp }}</strong></span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-trophy"></i>
+            <span>Highest Level: <strong>{{ current_level }}</strong>/12</span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Completed: <strong>{{ completed|length }}</strong>/12</span>
+        </div>
+    </div>
+
+    <div class="levels-grid">
+        {% for level in levels %}
+        <div class="level-card {% if level.level_id in completed %}completed{% endif %} {% if level.level_id > current_level %}locked{% endif %}"
+             style="--level-color: {{ ['#00ADB5', '#0099cc', '#0077b6', '#005f73'][loop.index0 % 4] }}">
+            
+            <div class="level-header">
+                <span class="level-number">Level {{ level.level_id }}</span>
+                {% if level.level_id in completed %}
+                <i class="fas fa-check-circle status-completed"></i>
+                {% elif level.level_id > current_level %}
+                <i class="fas fa-lock status-locked"></i>
+                {% else %}
+                <i class="fas fa-play-circle status-available"></i>
+                {% endif %}
+            </div>
+
+            <h3>{{ level.title }}</h3>
+            <p>{{ level.description }}</p>
+
+            <div class="level-meta">
+                <span class="xp-reward"><i class="fas fa-bolt"></i> {{ level.xp_reward }} XP</span>
+                <span class="difficulty">
+                    {% for i in range((level.level_id // 3) + 1) %}
+                    <i class="fas fa-star"></i>
+                    {% endfor %}
+                </span>
+            </div>
+
+            {% if level.level_id <= current_level %}
+            <a href="{{ url_for('game_level', level_id=level.level_id) }}" class="btn-level">
+                {% if level.level_id in completed %}Replay{% else %}Play{% endif %}
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            {% else %}
+            <button class="btn-level disabled" disabled>
+                Locked <i class="fas fa-lock"></i>
+            </button>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
